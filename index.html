@@ -10,129 +10,23 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="bg-amber-50/40 text-stone-800 antialiased">
+<body class="bg-red-50/40 text-stone-800 antialiased">
 
     <!-- Navbar -->
-    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200">
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-red-100 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-            <a href="#" class="text-2xl font-bold text-amber-900">Thani Pickle</a>
-            <button onclick="toggleCart()" class="bg-amber-600 text-white px-4 py-2 rounded-full font-semibold flex items-center gap-2">
+            <a href="#" class="text-2xl font-bold text-red-700 tracking-tight">Thani Pickle</a>
+            <button onclick="openCartModal()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-full font-semibold flex items-center gap-2 transition shadow-md">
                 <span>View Cart</span>
-                <span id="cart-count" class="bg-amber-700 text-xs px-2 py-0.5 rounded-full">0</span>
+                <span id="cart-count" class="bg-red-800 text-white text-xs px-2 py-0.5 rounded-full">0</span>
             </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center">
-        <p class="uppercase tracking-widest text-sm font-semibold text-amber-700 mb-2">Homemade • Authentic Spices • Fresh Catch</p>
-        <h1 class="text-4xl md:text-6xl font-bold text-stone-900 mb-4">Traditional Fish, Prawns & Mango Pickles</h1>
-        <p class="text-lg text-stone-600 mb-8 max-w-2xl mx-auto">Select your favorite varieties below and place your order directly via WhatsApp.</p>
-        <a href="#products" class="inline-block bg-amber-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:bg-amber-700 transition">Order Now</a>
-    </header>
-
-    <!-- Product Grid -->
-    <section id="products" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h2 class="text-3xl font-bold text-stone-900 mb-2">Our Signature Pickles</h2>
-        <p class="text-stone-600 mb-8">100% Natural ingredients. No artificial preservatives.</p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <!-- Mango Pickle -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 flex flex-col">
-                <div class="h-48 bg-amber-100 overflow-hidden flex items-center justify-center">
-                    <img src="https://images.unsplash.com/photo-1612134608331-5264b3602fc1?auto=format&fit=crop&w=600&q=80" alt="Mango Pickle" class="w-full h-full object-cover">
-                </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-semibold text-stone-900">Mango Pickle (മാങ്ങ അച്ചാർ)</h3>
-                            <span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded-full font-medium">Veg</span>
-                        </div>
-                        <p class="text-stone-600 text-sm mb-4">Tangy raw mangoes cured with roasted fenugreek, Kashmiri chili, and pure gingelly oil.</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-stone-100">
-                        <span class="text-xl font-bold text-stone-900">₹250 <span class="text-sm font-normal text-stone-500">/300g</span></span>
-                        <button onclick="addToCart('Mango Pickle', 250)" class="bg-stone-900 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-stone-800 transition">+ Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fish Pickle -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 flex flex-col">
-                <div class="h-48 bg-red-100 overflow-hidden flex items-center justify-center">
-                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80" alt="Fish Pickle" class="w-full h-full object-cover">
-                </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-semibold text-stone-900">Fish Pickle (മീൻ അച്ചാർ)</h3>
-                            <span class="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded-full font-medium">Spicy</span>
-                        </div>
-                        <p class="text-stone-600 text-sm mb-4">Boneless fish cubes fried and blended with ginger, garlic, curry leaves, and spices.</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-stone-100">
-                        <span class="text-xl font-bold text-stone-900">₹380 <span class="text-sm font-normal text-stone-500">/300g</span></span>
-                        <button onclick="addToCart('Fish Pickle', 380)" class="bg-stone-900 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-stone-800 transition">+ Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Prawns Pickle -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 flex flex-col">
-                <div class="h-48 bg-orange-100 overflow-hidden flex items-center justify-center">
-                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80" alt="Prawns Pickle" class="w-full h-full object-cover">
-                </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-semibold text-stone-900">Prawns Pickle (കൊഞ്ച് അച്ചാർ)</h3>
-                            <span class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full font-medium">Bestseller</span>
-                        </div>
-                        <p class="text-stone-600 text-sm mb-4">Juicy coastal prawns slow-roasted with crushed pepper, garlic, and aromatic masala.</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-stone-100">
-                        <span class="text-xl font-bold text-stone-900">₹420 <span class="text-sm font-normal text-stone-500">/300g</span></span>
-                        <button onclick="addToCart('Prawns Pickle', 420)" class="bg-stone-900 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-stone-800 transition">+ Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-stone-900 text-stone-400 py-8 mt-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h3 class="text-xl font-bold text-white mb-2">Thani Pickle</h3>
-            <p class="text-sm">Freshly packed & delivered to your doorstep.</p>
-        </div>
-    </footer>
-
-    <!-- Simple Cart Logic -->
-    <script>
-        let cart = [];
-        function addToCart(name, price) {
-            cart.push({ name, price });
-            document.getElementById('cart-count').innerText = cart.length;
-            alert(name + ' added to cart!');
-        }
-
-        function toggleCart() {
-            if (cart.length === 0) {
-                alert("Your cart is empty. Please add items.");
-                return;
-            }
-            let message = "Hi, I would like to order: %0A";
-            cart.forEach(item => {
-                message += "- " + item.name + " (" + item.price + ")%0A";
-            });
-            let total = cart.reduce((sum, item) => sum + item.price, 0);
-            message += "%0ATotal: Rs. " + total;
-            
-            // Replace with your actual phone number (include country code)
-            window.open("https://wa.me/919876543210?text=" + message, "_blank");
-        }
-    </script>
-</body>
-</html>
+    <header class="bg-gradient-to-b from-red-700 to-red-800 text-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="uppercase tracking-widest text-xs md:text-sm font-semibold text-red-200 mb-3">Homemade • Authentic Spices • Fresh Catch</p>
+            <h1 class="text-4xl md:text-6xl font-bold mb-5 leading-tight">Traditional Fish, Prawns & Mango Pickles</h1>
+            <p class="text-base md:text-lg text-red-100 mb-8 max-w-2xl mx-auto">Select your favorite varieties below, pay easily via Google Pay/PhonePe, and confirm your order via WhatsApp.</p>
+            <a href="#products" class="inline-block bg-white text-red-700 font-bold px-8
