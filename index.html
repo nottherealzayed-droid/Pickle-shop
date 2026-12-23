@@ -138,8 +138,10 @@
             border-radius: 12px;
             padding: 2.5rem 3rem;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 1.5rem;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             overflow: hidden;
             position: relative;
@@ -274,6 +276,145 @@
         .delivery-banner {
             max-width: 1200px;
             margin: 2rem auto;
-            padding: 0 1rem;
+            padding: 1.5rem;
+            background-color: var(--banner-yellow);
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark-red);
         }
 
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 600px) {
+            header { padding: 0.8rem 1rem; }
+            .hero-banner { padding: 1.5rem; }
+            .hero-text h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="brand-logo">THANI<br>PICKLES</div>
+            <div class="brand-text">
+                <h1>Thani Pickles</h1>
+                <p>Authentic Homemade Kerala Special</p>
+            </div>
+        </div>
+        <nav>
+            <a href="#products">Products</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search pickles...">
+            </div>
+            <div class="order-phone">
+                Order via WhatsApp<br>
+                <strong>+91 98765 43210</strong>
+            </div>
+            <button class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+    </header>
+
+    <div class="hero-container">
+        <div class="hero-banner">
+            <div class="hero-text">
+                <h2>തനി നാടൻ രുചി <span>Homemade Kerala Pickles</span></h2>
+                <p>100% Natural Ingredients • Traditional Recipes • No Artificial Preservatives</p>
+            </div>
+            <div class="hero-img">
+                <img src="https://placehold.co/320x210/991b1b/fde047?text=Thani+Pickles" alt="Kerala Pickles">
+            </div>
+        </div>
+    </div>
+
+    <div class="products-container" id="products">
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="card-top">
+                    <img src="https://placehold.co/85x110/b91c1c/ffffff?text=Mango" alt="Kadumanga Pickle">
+                    <div class="card-details">
+                        <h3>Kadumanga Achar (കടുമാങ്ങ)</h3>
+                        <div class="weight">250g / 500g</div>
+                        <div class="price">₹180</div>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <div class="qty-selector">
+                        <button onclick="updateQty(this, -1)">-</button>
+                        <span>1</span>
+                        <button onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="card-top">
+                    <img src="https://placehold.co/85x110/15803d/ffffff?text=Lemon" alt="Naranga Pickle">
+                    <div class="card-details">
+                        <h3>Vadukapuli Naranga (നാരങ്ങ)</h3>
+                        <div class="weight">250g / 500g</div>
+                        <div class="price">₹160</div>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <div class="qty-selector">
+                        <button onclick="updateQty(this, -1)">-</button>
+                        <span>1</span>
+                        <button onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="card-top">
+                    <img src="https://placehold.co/85x110/7f1d1d/ffffff?text=Beef" alt="Beef Pickle">
+                    <div class="card-details">
+                        <h3>Kerala Special Beef Pickle</h3>
+                        <div class="weight">250g / 500g</div>
+                        <div class="price">₹320</div>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <div class="qty-selector">
+                        <button onclick="updateQty(this, -1)">-</button>
+                        <span>1</span>
+                        <button onclick="updateQty(this, 1)">+</button>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="delivery-banner" id="delivery">
+        🚚 Free Delivery across Kerala on orders above ₹599! | All India Shipping Available
+    </div>
+
+    <script>
+        let cartCount = 0;
+        function updateQty(btn, change) {
+            const span = btn.parentElement.querySelector('span');
+            let qty = parseInt(span.innerText) + change;
+            if (qty < 1) qty = 1;
+            span.innerText = qty;
+        }
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+        }
+    </script>
+
+</body>
+</html>
