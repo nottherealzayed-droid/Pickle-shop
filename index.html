@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thani Pickles - Authentic Homemade Kerala Pickles</title>
+    <title>Thani Pickles - Authentic Homemade Kerala Special</title>
     <style>
         :root {
-            --primary: #b91c1c; /* അച്ചാറിന്റെ ചുവപ്പ് നിറം */
-            --secondary: #15803d; /* ഇലയുടെ പച്ച നിറം */
-            --bg-light: #fefce8;
+            --primary-red: #991b1b;
+            --dark-red: #7f1d1d;
+            --btn-red: #b91c1c;
+            --green: #15803d;
+            --cream-bg: #faf6eb;
+            --banner-yellow: #fef08a;
             --text-dark: #1f2937;
         }
         * {
@@ -18,464 +21,259 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background-color: var(--bg-light);
+            background-color: var(--cream-bg);
             color: var(--text-dark);
         }
+
+        /* Top Navigation Bar */
         header {
-            background: linear-gradient(135deg, var(--primary), #7f1d1d);
+            background: linear-gradient(90deg, var(--dark-red), var(--primary-red));
             color: white;
-            padding: 1.5rem 2rem;
+            padding: 0.8rem 2rem;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
-        .logo h1 {
-            font-size: 1.8rem;
-            letter-spacing: 1px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        .logo p {
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #fde047;
+            color: var(--dark-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-align: center;
+            border: 2px solid white;
+        }
+        .brand-text h1 {
+            font-size: 1.5rem;
+            color: #fde047;
+            line-height: 1.1;
+        }
+        .brand-text p {
+            font-size: 0.75rem;
+            color: #f3f4f6;
+        }
+        nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        nav a:hover {
+            color: #fde047;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+            padding: 0.3rem 0.6rem;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            width: 140px;
+            font-size: 0.9rem;
+        }
+        .search-box input::placeholder {
+            color: #e5e7eb;
+        }
+        .order-phone {
             font-size: 0.85rem;
+            line-height: 1.2;
+        }
+        .order-phone strong {
+            font-size: 0.95rem;
             color: #fde047;
         }
         .cart-btn {
-            background-color: var(--secondary);
+            background-color: var(--green);
             color: white;
             border: none;
-            padding: 0.7rem 1.2rem;
-            border-radius: 25px;
-            font-size: 1rem;
+            padding: 0.6rem 1.1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
-        .hero {
-            text-align: center;
-            padding: 2.5rem 1rem;
-            background-color: #fef08a;
-            border-bottom: 3px solid var(--secondary);
+
+        /* Hero Banner */
+        .hero-container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
         }
-        .hero h2 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
+        .hero-banner {
+            background: linear-gradient(90deg, #fef3c7 0%, #fde68a 50%, #d97706 100%);
+            border-radius: 12px;
+            padding: 2.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: relative;
         }
-        .container {
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: var(--dark-red);
+            line-height: 1.15;
+            font-family: Georgia, serif;
+        }
+        .hero-text h2 span {
+            color: var(--green);
+            display: block;
+        }
+        .hero-text p {
+            margin-top: 0.8rem;
+            font-size: 1rem;
+            color: #374151;
+            font-weight: 500;
+        }
+        .hero-img img {
+            max-height: 210px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Product Cards Grid */
+        .products-container {
             max-width: 1200px;
             margin: 2rem auto;
-            padding: 0 1.5rem;
+            padding: 0 1rem;
         }
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
             gap: 1.5rem;
         }
-        .card {
+        .product-card {
             background: white;
             border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            transition: transform 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background-color: #f3f4f6;
-        }
-        .card-body {
             padding: 1.2rem;
-            flex-grow: 1;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border: 1px solid #f3f4f6;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.2s;
         }
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 0.3rem;
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
         }
-        .weight-badge {
-            display: inline-block;
-            background: #dcfce7;
-            color: var(--secondary);
-            padding: 0.2rem 0.6rem;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-            width: fit-content;
-        }
-        .price-row {
+        .card-top {
             display: flex;
-            justify-content: space-between;
+            gap: 1rem;
             align-items: center;
-            margin-top: 1rem;
-        }
-        .price {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        .add-btn {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.6rem 1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-        .add-btn:hover {
-            background-color: #991b1b;
-        }
-        /* Cart Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            z-index: 200;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background: white;
-            width: 90%;
-            max-width: 500px;
-            border-radius: 12px;
-            padding: 1.5rem;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 0.8rem;
             margin-bottom: 1rem;
         }
-        .close-btn {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.6rem 0;
-            border-bottom: 1px solid #f3f4f6;
-        }
-        .qty-controls button {
-            padding: 2px 8px;
-            margin: 0 5px;
-            cursor: pointer;
-        }
-        .delivery-section {
-            margin: 1rem 0;
-            padding: 0.8rem;
-            background: #f9fafb;
+        .card-top img {
+            width: 85px;
+            height: 110px;
+            object-fit: cover;
             border-radius: 8px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
         }
-        .delivery-section select, .customer-info input, .customer-info textarea {
-            width: 100%;
-            padding: 0.6rem;
-            margin-top: 0.4rem;
-            margin-bottom: 0.8rem;
+        .card-details h3 {
+            font-size: 1.1rem;
+            color: #111827;
+            margin-bottom: 0.2rem;
+        }
+        .card-details .weight {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 0.4rem;
+        }
+        .card-details .price {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #111827;
+        }
+        .stars {
+            color: var(--green);
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+        }
+        .card-actions {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+        }
+        .qty-selector {
+            display: flex;
+            align-items: center;
             border: 1px solid #d1d5db;
             border-radius: 6px;
+            overflow: hidden;
         }
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 0.4rem 0;
+        .qty-selector button {
+            background: #f9fafb;
+            border: none;
+            padding: 0.45rem 0.75rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .qty-selector button:hover {
+            background: #e5e7eb;
+        }
+        .qty-selector span {
+            padding: 0 0.7rem;
             font-weight: 600;
+            font-size: 0.95rem;
         }
-        .total-row {
-            font-size: 1.3rem;
-            color: var(--primary);
-            border-top: 2px solid #e5e7eb;
-            padding-top: 0.6rem;
-        }
-        .pay-btn {
-            width: 100%;
-            background-color: var(--secondary);
+        .add-cart-btn {
+            flex-grow: 1;
+            background-color: var(--btn-red);
             color: white;
             border: none;
-            padding: 1rem;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 8px;
+            padding: 0.55rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
             cursor: pointer;
-            margin-top: 1rem;
+            transition: background 0.2s;
         }
-        footer {
-            background: #1f2937;
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-            margin-top: 3rem;
-        }
-    </style>
-</head>
-<body>
-
-<header>
-    <div class="logo">
-        <h1>Thani Pickles</h1>
-        <p>Authentic Homemade Kerala Special</p>
-    </div>
-    <button class="cart-btn" onclick="openCart()">
-        🛒 Cart (<span id="cart-count">0</span>)
-    </button>
-</header>
-
-<section class="hero">
-    <h2>തനി നാടൻ രുചിയിലുള്ള അച്ചാറുകൾ</h2>
-    <p>Traditional Recipes • Real Ingredients • Homemade with Love</p>
-</section>
-
-<div class="container">
-    <div class="products-grid" id="products-container">
-        <!-- അച്ചാറുകളുടെ ലിസ്റ്റ് JavaScript വഴി ഇവിടെ വരും -->
-    </div>
-</div>
-
-<!-- Cart & Checkout Modal -->
-<div class="modal" id="cart-modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3>നിങ്ങളുടെ ഓർഡർ (Your Cart)</h3>
-            <button class="close-btn" onclick="closeCart()">&times;</button>
-        </div>
-        
-        <div id="cart-items"></div>
-
-        <div class="delivery-section">
-            <label><strong>ഡെലിവറി സ്ഥലം തിരഞ്ഞെടുക്കുക:</strong></label>
-            <select id="location-select" onchange="updateCartUI()">
-                <option value="inside">Inside Kerala (കേരളത്തിനകത്ത്)</option>
-                <option value="outside">Outside Kerala (കേരളത്തിന് പുറത്ത്)</option>
-            </select>
-            <small style="color: #4b5563;">
-                * 1-2 എണ്ണം: ₹55 (കേരളം) / ₹75 (പുറത്ത്)<br>
-                * 3-5 എണ്ണം: ₹70 (കേരളം) / ₹85 (പുറത്ത്)
-            </small>
-        </div>
-
-        <div class="customer-info">
-            <input type="text" id="cust-name" placeholder="നിങ്ങളുടെ പേര് (Full Name)" required>
-            <input type="tel" id="cust-phone" placeholder="ഫോൺ നമ്പർ (Phone Number)" required>
-            <textarea id="cust-address" rows="2" placeholder="പൂർണ്ണമായ മേൽവിലാസം & പിൻകോഡ് (Address & Pincode)" required></textarea>
-        </div>
-
-        <div class="summary-row">
-            <span>അച്ചാറുകളുടെ വില (Subtotal):</span>
-            <span>₹<span id="subtotal">0</span></span>
-        </div>
-        <div class="summary-row">
-            <span>ഡെലിവറി ചാർജ് (Delivery Charge):</span>
-            <span>₹<span id="delivery-charge">0</span></span>
-        </div>
-        <div class="summary-row total-row">
-            <span>ആകെ തുക (Total Amount):</span>
-            <span>₹<span id="total-amount">0</span></span>
-        </div>
-
-        <button class="pay-btn" onclick="processPayment()">പേയ്‌മെന്റ് ചെയ്യുക (Pay Now)</button>
-    </div>
-</div>
-
-<footer>
-    <p><strong>Thani Pickles</strong> | Order Now: 📞 7907565352</p>
-    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Instagram: @THANI_FOODS_PICKLES</p>
-</footer>
-
-<!-- Razorpay Payment Gateway Script -->
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
-<script>
-    // നിങ്ങളുടെ പോസ്റ്ററിലുള്ള 11 അച്ചാറുകളുടെ വിവരങ്ങൾ
-    // ശ്രദ്ധിക്കുക: 'img' എന്ന ഭാഗത്ത് നിങ്ങളുടെ അച്ചാറുകളുടെ യഥാർത്ഥ ഫോട്ടോയുടെ പേര് (ഉദാ: chicken.jpg) നൽകുക.
-    const products = [
-        { id: 1, name: "Chicken Pickle", weight: "250g", price: 279, img: "https://via.placeholder.com/300x200/b91c1c/ffffff?text=Chicken+Pickle" },
-        { id: 2, name: "Beef Pickle", weight: "250g", price: 329, img: "https://via.placeholder.com/300x200/7f1d1d/ffffff?text=Beef+Pickle" },
-        { id: 3, name: "Kakkairachi Pickle", weight: "250g", price: 290, img: "https://via.placeholder.com/300x200/991b1b/ffffff?text=Kakkairachi+Pickle" },
-        { id: 4, name: "Kondattam with Dates", weight: "250g", price: 130, img: "https://via.placeholder.com/300x200/b45309/ffffff?text=Kondattam+Dates" },
-        { id: 5, name: "Dates Pickle", weight: "250g", price: 169, img: "https://via.placeholder.com/300x200/78350f/ffffff?text=Dates+Pickle" },
-        { id: 6, name: "Lemon with Dates Pickle", weight: "250g", price: 110, img: "https://via.placeholder.com/300x200/d97706/ffffff?text=Lemon+with+Dates" },
-        { id: 7, name: "Lemon Pickle", weight: "250g", price: 80, img: "https://via.placeholder.com/300x200/eab308/000000?text=Lemon+Pickle" },
-        { id: 8, name: "Mango Pickle", weight: "250g", price: 80, img: "https://via.placeholder.com/300x200/65a30d/ffffff?text=Mango+Pickle" },
-        { id: 9, name: "Chammanthi Podi", weight: "250g", price: 179, img: "https://via.placeholder.com/300x200/c2410c/ffffff?text=Chammanthi+Podi" },
-        { id: 10, name: "Inji Puli", weight: "250g", price: 170, img: "https://via.placeholder.com/300x200/451a03/ffffff?text=Inji+Puli" },
-        { id: 11, name: "Mango with Dates Pickle", weight: "250g", price: 120, img: "https://via.placeholder.com/300x200/ca8a04/ffffff?text=Mango+with+Dates" }
-    ];
-
-    let cart = [];
-
-    // പ്രോഡക്റ്റുകൾ പേജിൽ കാണിക്കാൻ
-    function renderProducts() {
-        const container = document.getElementById('products-container');
-        container.innerHTML = products.map(p => `
-            <div class="card">
-                <img src="${p.img}" alt="${p.name}">
-                <div class="card-body">
-                    <div>
-                        <div class="card-title">${p.name}</div>
-                        <span class="weight-badge">Net Weight: ${p.weight}</span>
-                    </div>
-                    <div class="price-row">
-                        <span class="price">₹${p.price}</span>
-                        <button class="add-btn" onclick="addToCart(${p.id})">+ Add to Cart</button>
-                    </div>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function addToCart(id) {
-        const existing = cart.find(item => item.id === id);
-        if (existing) {
-            existing.qty += 1;
-        } else {
-            const product = products.find(p => p.id === id);
-            cart.push({ ...product, qty: 1 });
-        }
-        updateCartUI();
-    }
-
-    function changeQty(id, delta) {
-        const item = cart.find(i => i.id === id);
-        if (item) {
-            item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== id);
-            }
-        }
-        updateCartUI();
-    }
-
-    // ഡെലിവറി ചാർജ് പോസ്റ്ററിലെ നിരക്ക് പ്രകാരം കണക്കുകൂട്ടാൻ
-    function calculateDelivery(totalQty, location) {
-        if (totalQty === 0) return 0;
-        if (location === 'inside') {
-            if (totalQty <= 2) return 55;
-            if (totalQty <= 5) return 70;
-            return 70 + Math.ceil((totalQty - 5) / 2) * 20; // 5-ൽ കൂടുതൽ ആയാൽ
-        } else {
-            if (totalQty <= 2) return 75;
-            if (totalQty <= 5) return 85;
-            return 85 + Math.ceil((totalQty - 5) / 2) * 25;
-        }
-    }
-
-    function updateCartUI() {
-        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-        document.getElementById('cart-count').innerText = totalQty;
-
-        const cartItemsDiv = document.getElementById('cart-items');
-        if (cart.length === 0) {
-            cartItemsDiv.innerHTML = "<p style='text-align:center; padding:1rem;'>കാർട്ട് ശൂന്യമാണ് (Cart is empty)</p>";
-        } else {
-            cartItemsDiv.innerHTML = cart.map(item => `
-                <div class="cart-item">
-                    <div>
-                        <strong>${item.name}</strong> (${item.weight})<br>
-                        <small>₹${item.price} x ${item.qty}</small>
-                    </div>
-                    <div class="qty-controls">
-                        <button onclick="changeQty(${item.id}, -1)">-</button>
-                        <span>${item.qty}</span>
-                        <button onclick="changeQty(${item.id}, 1)">+</button>
-                    </div>
-                </div>
-            `).join('');
+        .add-cart-btn:hover {
+            background-color: var(--dark-red);
         }
 
-        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-        const location = document.getElementById('location-select').value;
-        const delivery = calculateDelivery(totalQty, location);
-        const total = subtotal + delivery;
-
-        document.getElementById('subtotal').innerText = subtotal;
-        document.getElementById('delivery-charge').innerText = delivery;
-        document.getElementById('total-amount').innerText = total;
-    }
-
-    function openCart() {
-        document.getElementById('cart-modal').style.display = 'flex';
-        updateCartUI();
-    }
-
-    function closeCart() {
-        document.getElementById('cart-modal').style.display = 'none';
-    }
-
-    // ഓൺലൈൻ പേയ്‌മെന്റ് (Razorpay)
-    function processPayment() {
-        if (cart.length === 0) {
-            alert("ദയവായി കാർട്ടിലേക്ക് അച്ചാറുകൾ ചേർക്കുക!");
-            return;
-        }
-        const name = document.getElementById('cust-name').value;
-        const phone = document.getElementById('cust-phone').value;
-        const address = document.getElementById('cust-address').value;
-
-        if (!name || !phone || !address) {
-            alert("ദയവായി നിങ്ങളുടെ പേരും ഫോൺ നമ്പറും വിലാസവും നൽകുക!");
-            return;
+        /* Delivery Charges Banner */
+        .delivery-banner {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
         }
 
-        const totalAmount = parseInt(document.getElementById('total-amount').innerText);
-
-        // Razorpay പേയ്‌മെന്റ് ഓപ്ഷനുകൾ
-        var options = {
-            "key": "YOUR_RAZORPAY_KEY_ID", // ഇവിടെ നിങ്ങളുടെ Razorpay API Key നൽകുക
-            "amount": totalAmount * 100, // പൈസയിലാണ് നൽകേണ്ടത്
-            "currency": "INR",
-            "name": "Thani Pickles",
-            "description": "Homemade Kerala Pickles Order",
-            "handler": function (response) {
-                alert("പേയ്‌മെന്റ് വിജയിച്ചു! Payment ID: " + response.razorpay_payment_id + "\nനിങ്ങളുടെ ഓർഡർ സ്വീകരിച്ചിരിക്കുന്നു.");
-                cart = [];
-                updateCartUI();
-                closeCart();
-            },
-            "prefill": {
-                "name": name,
-                "contact": phone
-            },
-            "theme": {
-                "color": "#b91c1c"
-            }
-        };
-
-        // API Key നൽകിയിട്ടില്ലെങ്കിൽ ഡെമോ മെസ്സേജ് കാണിക്കാൻ
-        if(options.key === "YOUR_RAZORPAY_KEY_ID") {
-            alert(`ഡെമോ പേയ്‌മെന്റ് വിജയിച്ചു!\nആകെ തുക: ₹${totalAmount}\n\n(യഥാർത്ഥ പേയ്‌മെന്റ് ലഭിക്കാൻ കോഡിൽ നിങ്ങളുടെ Razorpay Key നൽകുക)`);
-            cart = [];
-            updateCartUI();
-            closeCart();
-        } else {
-            var rzp1 = new Razorpay(options);
-            rzp1.open();
-        }
-    }
-
-    renderProducts();
-</script>
-
-</body>
-</html>
