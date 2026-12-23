@@ -23,13 +23,14 @@
         body {
             background-color: var(--cream-bg);
             color: var(--text-dark);
+            line-height: 1.6;
         }
 
         /* Top Navigation Bar */
         header {
             background: linear-gradient(90deg, var(--dark-red), var(--primary-red));
             color: white;
-            padding: 0.8rem 2rem;
+            padding: 1rem 2rem;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -38,4 +39,188 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Offer Banner */
+        .promo-banner {
+            background-color: var(--banner-yellow);
+            color: var(--dark-red);
+            text-align: center;
+            padding: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 1.5rem;
+            background: radial-gradient(circle, #fffbeb 0%, var(--cream-bg) 100%);
+        }
+
+        .hero h1 {
+            color: var(--primary-red);
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+            color: #4b5563;
+        }
+
+        .btn-primary {
+            background-color: var(--btn-red);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* Products Grid */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark-red);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--primary-red);
+        }
+
+        .card h3 {
+            color: var(--dark-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--green);
+            margin: 0.8rem 0;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--green);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-red);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="promo-banner">
+        🎉 ₹500-ന് മുകളിലുള്ള ഓർഡറുകൾക്ക് സൗജന്യ ഡെലിവറി! (Free Delivery on orders above ₹500)
+    </div>
+
+    <header>
+        <div class="logo">Thani Pickles 🫙</div>
+        <nav>
+            <a href="#products">അച്ചാറുകൾ</a>
+            <a href="#about">ഞങ്ങളെക്കുറിച്ച്</a>
+            <a href="#contact">ബന്ധപ്പെടുക</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>തനി നാടൻ വീട്ടിലുണ്ടാക്കിയ അച്ചാറുകൾ</h1>
+        <p>പ്രിസർവേറ്റീവുകൾ ഒട്ടും ചേർക്കാത്ത, ശുദ്ധമായ നല്ലെണ്ണയിലും നാടൻ മസാലകളിലും തയ്യാറാക്കിയ തനി കേരളീയ രുചികൾ.</p>
+        <a href="#products" class="btn-primary">അച്ചാറുകൾ കാണുക</a>
+    </section>
+
+    <main class="container" id="products">
+        <h2 class="section-title">ഞങ്ങളുടെ സ്പെഷ്യൽ അച്ചാറുകൾ</h2>
+        <div class="products">
+            <div class="card">
+                <h3>കടുമാങ്ങ അച്ചാർ (Kadumanga)</h3>
+                <p>നാടൻ കണ്ണിമാങ്ങയും വറുത്തരച്ച മുളകും ചേർന്ന തനി നാടൻ രുചി.</p>
+                <div class="price">₹180 / 250g</div>
+                <a href="https://wa.me/919000000000?text=I%20want%20to%20order%20Kadumanga%20Pickle" class="btn-whatsapp">WhatsApp വഴി ഓർഡർ ചെയ്യുക</a>
+            </div>
+
+            <div class="card">
+                <h3>ചെമ്മീൻ അച്ചാർ (Prawns Pickle)</h3>
+                <p>നല്ലെണ്ണയിൽ വറുത്തെടുത്ത നാടൻ ചെമ്മീൻ അച്ചാർ.</p>
+                <div class="price">₹290 / 250g</div>
+                <a href="https://wa.me/919000000000?text=I%20want%20to%20order%20Prawns%20Pickle" class="btn-whatsapp">WhatsApp വഴി ഓർഡർ ചെയ്യുക</a>
+            </div>
+
+            <div class="card">
+                <h3>വടുകപ്പുളി നാരങ്ങ (Wild Lemon)</h3>
+                <p>സദ്യ സ്പെഷ്യൽ വടുകപ്പുളി നാരങ്ങ അച്ചാർ.</p>
+                <div class="price">₹160 / 250g</div>
+                <a href="https://wa.me/919000000000?text=I%20want%20to%20order%20Lemon%20Pickle" class="btn-whatsapp">WhatsApp വഴി ഓർഡർ ചെയ്യുക</a>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <p>© 2026 Thani Pickles - Authentic Homemade Kerala Special. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
